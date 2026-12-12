@@ -80,8 +80,7 @@ def find_missing_images(records, images_dir):
         if not image_path.is_file():
             missing_images.append(filename)
     
-    return 
- 
+    return missing_images 
     
 
 def add_image_paths(records, images_dir):
