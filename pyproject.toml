@@ -1,13 +1,27 @@
 [project]
 name = "pet-breed"
 version = "0.1.0"
-description = "Add your description here"
+description = "Pet Breed Classification MLOps pipeline (Oxford-IIIT Pet)"
 readme = "README.md"
 authors = [
     { name = "Ibrahim839", email = "ibrahimashraf839@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "pillow>=10.4.0",
+]
+
+[project.optional-dependencies]
+train = [
+    "torch>=2.4.0",
+    "torchvision>=0.19.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.6.0",
+]
 
 [project.scripts]
 pet-breed = "pet_breed:main"
@@ -15,3 +29,19 @@ pet-breed = "pet_breed:main"
 [build-system]
 requires = ["uv_build>=0.12.23,<0.13.0"]
 build-backend = "uv_build"
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
